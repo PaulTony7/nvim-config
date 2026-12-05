@@ -63,13 +63,11 @@ return {
     lazy = false,
     build = ':TSUpdate',
     config = function ()
-      ---@diagnostic disable-next-line
-      require('nvim-treesitter.config').setup{
-        ensure_installed = {'lua', 'c', 'gdscript', 'godot-resource', 'gdshader', 'gd'},
-        auto_install = true,
-        highlight = { enable = true },
-        indent = { enable = true },
-      }
+      -- nvim-treesitter `main` branch: highlighting/indent are on by default
+      -- in Neovim 0.12; parsers are installed imperatively via .install().
+      require('nvim-treesitter').install({
+        'lua', 'c', 'gdscript', 'godot_resource', 'gdshader',
+      })
     end,
   },
 }

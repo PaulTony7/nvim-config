@@ -1,5 +1,8 @@
-local dap = require("dap")
-local dapui = require("dapui")
+local ok_dap, dap = pcall(require, "dap")
+local ok_dapui, dapui = pcall(require, "dapui")
+if not (ok_dap and ok_dapui) then
+  return -- dap/dapui not available yet; skip debug setup instead of erroring
+end
 
 dap.adapters.gdb = {
   type = "executable",

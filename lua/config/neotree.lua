@@ -37,7 +37,7 @@ vim.keymap.set('n', '-', function()
   else
     local f = io.open(reveal_file, "r")
     if (f) then
-      f.close(f)
+      f:close()
     else
       reveal_file = vim.fn.getcwd()
     end
