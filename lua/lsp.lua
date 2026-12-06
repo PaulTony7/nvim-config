@@ -1,31 +1,24 @@
--- Add cmp_nvim_lsp capabilities settings to lspconfig
--- This should be executed before you configure any language server
--- local lspconfig_defaults = require('lspconfig').util.default_config
--- lspconfig_defaults.capabilities = vim.tbl_deep_extend(
---   'force',
---   lspconfig_defaults.capabilities,
---   require('cmp_nvim_lsp').default_capabilities()
--- )
-
 -- This is where you enable features that only work
 -- if there is a language server active in the file
 
 vim.api.nvim_create_autocmd('LspAttach', {
   desc = 'LSP actions',
   callback = function(event)
-    local opts = {buffer = event.buf}
+    local map = function(mode, lhs, rhs, desc)
+      vim.keymap.set(mode, lhs, rhs, { buffer = event.buf, desc = desc })
+    end
 
-    vim.keymap.set('n', 'K', '<cmd>lua vim.lsp.buf.hover()<cr>', opts)
-    vim.keymap.set('n', '<leader>k', '<cmd>lua vim.diagnostic.open_float()<cr>', opts)
-    vim.keymap.set('n', 'gd', '<cmd>lua vim.lsp.buf.definition()<cr>', opts)
-    vim.keymap.set('n', 'gD', '<cmd>lua vim.lsp.buf.declaration()<cr>', opts)
-    vim.keymap.set('n', 'gi', '<cmd>lua vim.lsp.buf.implementation()<cr>', opts)
-    vim.keymap.set('n', 'go', '<cmd>lua vim.lsp.buf.type_definition()<cr>', opts)
-    vim.keymap.set('n', 'gr', '<cmd>lua vim.lsp.buf.references()<cr>', opts)
-    vim.keymap.set('n', 'gs', '<cmd>lua vim.lsp.buf.signature_help()<cr>', opts)
-    vim.keymap.set('n', '<leader>r', '<cmd>lua vim.lsp.buf.rename()<cr>', opts)
-    vim.keymap.set({'n', 'x'}, '<F3>', '<cmd>lua vim.lsp.buf.format({async = true})<cr>', opts)
-    vim.keymap.set('n', '<F4>', '<cmd>lua vim.lsp.buf.code_action()<cr>', opts)
+    map('n', 'K', vim.lsp.buf.hover, 'Hover documentation')
+    map('n', '<leader>k', vim.diagnostic.open_float, 'Line diagnostics')
+    map('n', 'gd', vim.lsp.buf.definition, 'Go to definition')
+    map('n', 'gD', vim.lsp.buf.declaration, 'Go to declaration')
+    map('n', 'gi', vim.lsp.buf.implementation, 'Go to implementation')
+    map('n', 'go', vim.lsp.buf.type_definition, 'Go to type definition')
+    map('n', 'gr', vim.lsp.buf.references, 'Go to references')
+    map('n', 'gs', vim.lsp.buf.signature_help, 'Signature help')
+    map('n', '<leader>r', vim.lsp.buf.rename, 'Rename symbol')
+    map({'n', 'x'}, '<F3>', function() vim.lsp.buf.format({ async = true }) end, 'Format buffer')
+    map('n', '<F4>', vim.lsp.buf.code_action, 'Code action')
   end,
 })
 
@@ -45,4 +38,3 @@ vim.lsp.config('lua_ls', {
 })
 vim.lsp.enable('lua_ls')
 vim.lsp.enable('pyright')
-

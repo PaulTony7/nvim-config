@@ -2,14 +2,14 @@ require('neo-tree').setup({
   window = {
     position = 'right',
     mappings = {
-      ['e'] = function() 
+      ['e'] = function()
         vim.api.nvim_exec('Neotree focus filesystem right', true)
       end,
-      ['b'] = function() 
-        vim.api.nvim_exec('Neotree focus buffers right', true) 
+      ['b'] = function()
+        vim.api.nvim_exec('Neotree focus buffers right', true)
       end,
-      ['g'] = function() 
-        vim.api.nvim_exec('Neotree focus git_status right', true) 
+      ['g'] = function()
+        vim.api.nvim_exec('Neotree focus git_status right', true)
       end,
     },
   },
@@ -27,8 +27,7 @@ require('neo-tree').setup({
   },
 })
 
-vim.keymap.set('n', '<leader>e', ':Neotree toggle right<CR>', {silent=true})
-
+vim.keymap.set('n', '<leader>e', '<cmd>Neotree toggle right<cr>', {silent=true, desc = 'Toggle Neo-tree'})
 
 vim.keymap.set('n', '-', function()
   local reveal_file = vim.fn.expand('%:p')
@@ -45,11 +44,10 @@ vim.keymap.set('n', '-', function()
   require('neo-tree.command').execute({
     action = "focus",          -- OPTIONAL, this is the default value
     source = "filesystem",     -- OPTIONAL, this is the default value
-    position = "right",         -- OPTIONAL, this is the default value
+    position = "right",        -- OPTIONAL, this is the default value
     reveal_file = reveal_file, -- path to file or folder to reveal
     reveal_force_cwd = true,   -- change cwd without asking if needed
   })
-  end,
+end,
   { desc = "Open neo-tree at current file or working directory" }
-);
-
+)
