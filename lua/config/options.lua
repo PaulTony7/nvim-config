@@ -26,6 +26,7 @@ vim.opt.cursorline = true
 vim.opt.termguicolors = true
 vim.opt.background = 'dark'
 vim.opt.signcolumn = 'yes'
+pcall(vim.cmd.colorscheme, 'habamax')
 
 --Status Line
 vim.o.statusline = '%f%m%r %=%14.(%l,%c%V%)'

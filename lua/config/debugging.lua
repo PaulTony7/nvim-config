@@ -47,8 +47,4 @@ dap.configurations.c = {
 
 dapui.setup()
 
--- keybindings
-
-vim.keymap.set('n', '<leader>du', function() dapui.toggle() end, { desc = 'Open dap UI' })
-vim.keymap.set('n', '<leader>db', function() dap.toggle_breakpoint() end, { desc = 'Toggle breakpoint'})
-vim.keymap.set('n', '<leader>dc', function() dap.continue() end, { desc = 'Continue execution'})
+-- NOTE: keymaps live in lua/plugins/init.lua so the plugin can stay lazy.

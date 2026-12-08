@@ -41,3 +41,9 @@ end, { desc = 'Telescope list functions' })
 vim.keymap.set('n', '<leader>fr', function()
   builtin.lsp_references()
 end, { desc = 'Telescope function references'})
+
+-- Route vim.ui.select through telescope (used by obsidian.nvim pickers/tags/links)
+vim.ui.select = function(items, opts, on_choice)
+  opts = vim.tbl_extend('force', require('telescope.themes').get_dropdown({ previewer = false }), opts or {})
+  return require('telescope._extensions')['ui-select'].select(items, opts, on_choice)
+end

@@ -1,14 +1,7 @@
 return {
-  {
-    "navarasu/onedark.nvim",
-    priority = 1000, -- make sure to load this before all the other start plugins
-    config = function()
-      require('onedark').setup {
-        style = 'darker'
-      }
-      require('onedark').load()
-    end
-  },
+  -- Colorscheme
+  -- Using builtin themes (habamax/unokai) to avoid a heavy plugin.
+  -- See lua/config/options.lua for where the colorscheme is set.
 
   -- LSP & Completion
   { 'neovim/nvim-lspconfig' },
@@ -38,12 +31,18 @@ return {
     end,
   },
 
-  -- Debugging
+  -- Debugging (lazy: loaded on first use via keymaps/commands)
   {
     'mfussenegger/nvim-dap',
     dependencies = {
       'rcarriga/nvim-dap-ui',
       'nvim-neotest/nvim-nio',
+    },
+    cmd = { 'DapContinue', 'DapToggleBreakpoint', 'DapNew', 'DapEval' },
+    keys = {
+      { '<leader>du', function() require('dapui').toggle() end, desc = 'Open dap UI' },
+      { '<leader>db', function() require('dap').toggle_breakpoint() end, desc = 'Toggle breakpoint' },
+      { '<leader>dc', function() require('dap').continue() end, desc = 'Continue execution' },
     },
     config = function()
       require('config.debugging')
@@ -53,9 +52,13 @@ return {
   -- Telescope & Utilities
   {
     'nvim-telescope/telescope.nvim',
-    dependencies = { 'nvim-lua/plenary.nvim' },
+    dependencies = {
+      'nvim-lua/plenary.nvim',
+      'nvim-telescope/telescope-ui-select.nvim',
+    },
     config = function()
       require('config.telescope')
+      require('telescope').load_extension('ui-select')
     end,
   },
 
@@ -83,6 +86,16 @@ return {
   },
   { 'tikhomirov/vim-glsl' },
 
+  -- Hex editing (:Hexmode toggles a xxd-backed hex view)
+  {
+    'fidian/hexmode',
+    cmd = 'Hexmode',
+    config = function()
+      vim.g.hexmode_patterns = '*.bin,*.o,*.elf'
+      vim.g.hexmode_xxd_options = '-g 1'
+    end,
+  },
+
   {
     "folke/lazydev.nvim",
     ft = "lua", -- only load on lua files
@@ -104,6 +117,7 @@ return {
       -- in Neovim 0.12; parsers are installed imperatively via .install().
       require('nvim-treesitter').install({
         'lua', 'c', 'gdscript', 'godot_resource', 'gdshader',
+        'markdown', 'markdown_inline',
       })
     end,
   },
